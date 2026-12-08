@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android PQC Sample</string>
+    <string name="title">PQC Demo</string>
+    <string name="run_button">Run PQC Tests</string>
+    <string name="running">Running…</string>
+</resources>

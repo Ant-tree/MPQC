@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+
+# Xcode / Swift Package Manager (iMPQC source pack)
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
