@@ -1,16 +1,19 @@
-# iOS PQC Source Pack (Swift + C bridge)
+# iOS PQC integration notes
 
-This pack includes Swift wrappers and C bridge files for using liboqs
-(Dilithium/ML-DSA, Kyber/ML-KEM) inside an iOS app.
+The iOS wrappers and C bridge for liboqs (ML-KEM-768, ML-DSA-44) are published
+as a standalone Swift Package:
+
+- https://github.com/Ant-tree/iMPQC
 
 ## Steps
-1) Build `liboqs.xcframework` for iOS/Simulator (see commands in the earlier message, or liboqs docs).
-2) In Xcode, create a new iOS App project (Swift, UIKit/SwiftUI).
-3) Add `liboqs.xcframework` to the project (Embed & Sign).
-4) Add the files in `Sources/` to your project.
-5) Add a bridging header and include `OQSBridge.h` in it.
-6) Call `runPQC()` from your ViewModel/Controller to test.
+1. In Xcode: File > Add Package Dependencies.
+2. Enter `https://github.com/Ant-tree/iMPQC` and pick a version (from `1.0.0`).
+3. Add the `iMPQC` library to your app target.
+4. `import iMPQC` and call `MLKEM768` / `MLDSA44`.
 
-Notes:
-- All PQ operations should run on a background queue.
-- Use Keychain to store/wrap secrets; run HKDF on KEM shared secrets.
+liboqs is bundled as a prebuilt `binaryTarget`, so nothing is built by hand.
+
+## Notes
+- Run PQ operations on a background queue.
+- Store secrets in the Keychain and derive session keys from KEM shared secrets
+  with HKDF.
